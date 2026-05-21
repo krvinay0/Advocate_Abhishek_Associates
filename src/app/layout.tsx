@@ -17,9 +17,9 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Advocate Abhishek & Associates | Legal Services in Gaya, Aurangabad & Patna",
+  title: "Advocate Abhishek & Associates | Legal Services in Gaya, Aurangabad & Patna, (Our Legal Services & Professional Network now extend across India)",
   description:
-    "Advocate Abhishek Kumar & Associates — specialists in Matrimonial, Civil, Corporate, Criminal, Revenue & Administrative matters. Serving District Court & High Court across Gaya Ji, Aurangabad and Patna.",
+    "Advocate Abhishek Kumar & Associates — specialists in Criminal, Civil, Matrimonial, Corporate, Revenue & Administrative matters. Serving District Court & High Court across Gaya Ji, Aurangabad and Patna.",
   keywords: [
     "Advocate Abhishek",
     "Lawyer Gaya",

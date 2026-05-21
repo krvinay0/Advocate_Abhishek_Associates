@@ -34,14 +34,28 @@ export default function Navbar() {
     >
       <div className="container-narrow flex items-center justify-between py-4">
         <Link href="/" className="flex items-center gap-3 group">
-          <span className="w-10 h-10 rounded-full bg-[var(--primary)] text-[var(--accent-light)] flex items-center justify-center font-serif text-lg shrink-0">
+          <span
+            className={`w-10 h-10 rounded-full flex items-center justify-center font-serif text-lg shrink-0 transition-colors ${
+              scrolled || open
+                ? "bg-[var(--primary)] text-[var(--accent-light)]"
+                : "bg-[var(--accent)] text-white"
+            }`}
+          >
             A
           </span>
           <span className="flex flex-col leading-tight">
-            <span className="font-serif text-lg sm:text-xl text-[var(--primary)] tracking-tight">
+            <span
+              className={`font-serif text-lg sm:text-xl tracking-tight transition-colors ${
+                scrolled || open ? "text-[var(--primary)]" : "text-white"
+              }`}
+            >
               Advocate Abhishek
             </span>
-            <span className="text-[10px] sm:text-xs tracking-[0.25em] text-[var(--accent)] uppercase">
+            <span
+              className={`text-[10px] sm:text-xs tracking-[0.25em] uppercase transition-colors ${
+                scrolled || open ? "text-[var(--accent)]" : "text-[var(--accent-light)]"
+              }`}
+            >
               & Associates
             </span>
           </span>
@@ -52,7 +66,11 @@ export default function Navbar() {
             <Link
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-[var(--foreground)] hover:text-[var(--accent)] transition-colors"
+              className={`text-sm font-medium transition-colors ${
+                scrolled || open
+                  ? "text-[var(--foreground)] hover:text-[var(--accent)]"
+                  : "text-white/90 hover:text-[var(--accent-light)]"
+              }`}
             >
               {link.label}
             </Link>
@@ -64,7 +82,9 @@ export default function Navbar() {
 
         <button
           aria-label="Toggle menu"
-          className="lg:hidden p-2 text-[var(--primary)]"
+          className={`lg:hidden p-2 transition-colors ${
+            scrolled || open ? "text-[var(--primary)]" : "text-white"
+          }`}
           onClick={() => setOpen((v) => !v)}
         >
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
