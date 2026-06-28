@@ -1,11 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import { site, specialisations } from "@/lib/site";
+import type { Site, Specialisation } from "@/lib/site";
 
 type Mode = "online" | "office";
 
-export default function AppointmentForm() {
+export default function AppointmentForm({
+  site,
+  specialisations,
+}: {
+  site: Site;
+  specialisations: Specialisation[];
+}) {
   const [mode, setMode] = useState<Mode>("online");
   const [submitted, setSubmitted] = useState(false);
 

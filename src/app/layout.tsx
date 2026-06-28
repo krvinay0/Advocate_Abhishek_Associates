@@ -3,6 +3,7 @@ import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { getContent, keywordsList } from "@/lib/site";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -16,32 +17,26 @@ const playfair = Playfair_Display({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  title: "Advocate Abhishek & Associates | Legal Services in Gaya, Aurangabad & Patna, (Our Legal Services & Professional Network now extend across India)",
-  description:
-    "Advocate Abhishek Kumar & Associates — specialists in Criminal, Civil, Matrimonial, Corporate, Revenue & Administrative matters. Serving District Court & High Court across Gaya Ji, Aurangabad and Patna.",
-  keywords: [
-    "Advocate Abhishek",
-    "Lawyer Gaya",
-    "Lawyer Patna",
-    "Lawyer Aurangabad",
-    "High Court Lawyer Patna",
-    "Matrimonial Lawyer",
-    "Criminal Lawyer Bihar",
-    "Civil Lawyer Bihar",
-  ],
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { site } = await getContent();
+  return {
+    title: site.metaTitle,
+    description: site.metaDescription,
+    keywords: keywordsList(site),
+  };
+}
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const { site } = await getContent();
   return (
     <html
       lang="en"
       className={`${inter.variable} ${playfair.variable} antialiased`}
     >
       <body className="min-h-screen flex flex-col">
-        <Navbar />
+        <Navbar site={site} />
         <main className="flex-1">{children}</main>
         <Footer />
       </body>

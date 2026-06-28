@@ -1,28 +1,27 @@
 import Link from "next/link";
-import { site } from "@/lib/site";
+import { getContent, areasList } from "@/lib/site";
 
-export default function Footer() {
+export default async function Footer() {
+  const { site } = await getContent();
   return (
     <footer className="bg-[var(--primary-dark)] text-white/80 mt-auto">
       <div className="container-narrow py-14 grid gap-10 md:grid-cols-3">
         <div>
           <div className="flex items-center gap-3 mb-4">
             <span className="w-10 h-10 rounded-full bg-[var(--accent)] text-[var(--primary-dark)] flex items-center justify-center font-serif text-lg">
-              A
+              {site.brandInitial}
             </span>
             <div>
               <div className="font-serif text-lg text-white">
-                Advocate Abhishek
+                {site.brandLine1}
               </div>
               <div className="text-[10px] tracking-[0.25em] text-[var(--accent-light)] uppercase">
-                & Associates
+                {site.brandLine2}
               </div>
             </div>
           </div>
           <p className="text-sm leading-relaxed">
-            Serving clients with integrity and diligence across Gaya Ji,
-            Aurangabad and Patna — at the District Court and the High Court of
-            Patna.
+            {site.footerAbout}
           </p>
         </div>
 
@@ -59,7 +58,7 @@ export default function Footer() {
               Jurisdiction: {site.jurisdiction}
             </li>
             <li className="text-white/60">
-              Areas: {site.areas.join(", ")}
+              Areas: {areasList(site).join(", ")}
             </li>
           </ul>
         </div>
@@ -71,8 +70,7 @@ export default function Footer() {
             © {new Date().getFullYear()} {site.name}. All rights reserved.
           </span>
           <span>
-            Information on this site is for general purposes only and does not
-            constitute legal advice.
+            {site.footerDisclaimer}
           </span>
         </div>
       </div>

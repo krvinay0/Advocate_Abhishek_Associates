@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { site } from "@/lib/site";
+import type { Site } from "@/lib/site";
 
 const navLinks = [
   { href: "/#about", label: "About" },
@@ -13,7 +13,7 @@ const navLinks = [
   { href: "/#contact", label: "Contact" },
 ];
 
-export default function Navbar() {
+export default function Navbar({ site }: { site: Site }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -41,7 +41,7 @@ export default function Navbar() {
                 : "bg-[var(--accent)] text-white"
             }`}
           >
-            A
+            {site.brandInitial}
           </span>
           <span className="flex flex-col leading-tight">
             <span
@@ -49,14 +49,14 @@ export default function Navbar() {
                 scrolled || open ? "text-[var(--primary)]" : "text-white"
               }`}
             >
-              Advocate Abhishek
+              {site.brandLine1}
             </span>
             <span
               className={`text-[10px] sm:text-xs tracking-[0.25em] uppercase transition-colors ${
                 scrolled || open ? "text-[var(--accent)]" : "text-[var(--accent-light)]"
               }`}
             >
-              & Associates
+              {site.brandLine2}
             </span>
           </span>
         </Link>

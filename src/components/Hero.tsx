@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { site } from "@/lib/site";
+import { getContent } from "@/lib/site";
 
-export default function Hero() {
+export default async function Hero() {
+  const { site } = await getContent();
   return (
     <section className="relative min-h-[100vh] flex items-center pt-24 overflow-hidden bg-[var(--primary)]">
       <div className="absolute inset-0">
@@ -23,17 +24,15 @@ export default function Hero() {
       <div className="container-narrow relative z-10 grid lg:grid-cols-12 gap-12 items-center py-20">
         <div className="lg:col-span-7 text-white">
           <span className="inline-flex items-center gap-2 text-xs tracking-[0.3em] uppercase text-[var(--accent-light)] mb-6">
-            <span className="w-8 h-px bg-[var(--accent)]" /> Established Legal Practice
+            <span className="w-8 h-px bg-[var(--accent)]" /> {site.heroBadge}
           </span>
           <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl leading-[1.1] mb-6">
-            Trusted Counsel for{" "}
-            <span className="text-[var(--accent-light)]">Criminal, Civil, Matrimonial, Corporate, Revenue & Administrative matters</span>{" "}
-            Matters.
+            {site.heroHeadingPre}{" "}
+            <span className="text-[var(--accent-light)]">{site.heroHeadingHighlight}</span>{" "}
+            {site.heroHeadingPost}
           </h1>
           <p className="text-lg text-white/75 max-w-xl mb-8 leading-relaxed">
-            Advocate Abhishek Kumar & Associates represents clients at the District
-            Court and the High Court of Patna — serving Gaya Ji, Aurangabad and
-            Patna (Our Legal Services & Professional Network now extend across India) with a team of seasoned advocates.
+            {site.heroSubtext}
           </p>
 
           <div className="flex flex-wrap gap-4 mb-12">
@@ -47,16 +46,16 @@ export default function Hero() {
 
           <div className="grid grid-cols-3 gap-6 max-w-md pt-8 border-t border-white/15">
             <div>
-              <div className="font-serif text-3xl text-[var(--accent-light)]">5+</div>
-              <div className="text-xs text-white/60 mt-1 uppercase tracking-wider">Yrs Practice</div>
+              <div className="font-serif text-3xl text-[var(--accent-light)]">{site.heroStat1Value}</div>
+              <div className="text-xs text-white/60 mt-1 uppercase tracking-wider">{site.heroStat1Label}</div>
             </div>
             <div>
-              <div className="font-serif text-3xl text-[var(--accent-light)]">6</div>
-              <div className="text-xs text-white/60 mt-1 uppercase tracking-wider">Specialisations</div>
+              <div className="font-serif text-3xl text-[var(--accent-light)]">{site.heroStat2Value}</div>
+              <div className="text-xs text-white/60 mt-1 uppercase tracking-wider">{site.heroStat2Label}</div>
             </div>
             <div>
-              <div className="font-serif text-3xl text-[var(--accent-light)]">3</div>
-              <div className="text-xs text-white/60 mt-1 uppercase tracking-wider">Cities Served</div>
+              <div className="font-serif text-3xl text-[var(--accent-light)]">{site.heroStat3Value}</div>
+              <div className="text-xs text-white/60 mt-1 uppercase tracking-wider">{site.heroStat3Label}</div>
             </div>
           </div>
         </div>
@@ -70,23 +69,21 @@ export default function Hero() {
                   <path d="M12 2v20M5 7l7-5 7 5M3 12l3 5h12l3-5M3 12h18" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
                 <div>
-                  <div className="text-xs uppercase tracking-[0.2em] text-[var(--accent-light)]">Online Consultancy</div>
-                  <div className="font-serif text-xl">Available on Google Meet</div>
+                  <div className="text-xs uppercase tracking-[0.2em] text-[var(--accent-light)]">{site.heroCardKicker}</div>
+                  <div className="font-serif text-xl">{site.heroCardTitle}</div>
                 </div>
               </div>
               <p className="text-sm text-white/75 leading-relaxed mb-6">
-                Speak to our advocates from anywhere. Schedule a confidential
-                video consultation and have your matter reviewed by experienced
-                counsel.
+                {site.heroCardText}
               </p>
               <div className="flex items-baseline gap-2 mb-6 pb-6 border-b border-white/10">
                 <span className="font-serif text-4xl text-[var(--accent-light)]">₹{site.consultationFee}</span>
                 <span className="text-sm text-white/60">/ consultation</span>
               </div>
               <ul className="space-y-2.5 text-sm text-white/80">
-                <li className="flex gap-2"><span className="text-[var(--accent-light)]">✓</span> Online & in-office options</li>
-                <li className="flex gap-2"><span className="text-[var(--accent-light)]">✓</span> Pay online for video meets</li>
-                <li className="flex gap-2"><span className="text-[var(--accent-light)]">✓</span> Intake form before consultation</li>
+                <li className="flex gap-2"><span className="text-[var(--accent-light)]">✓</span> {site.heroCardBullet1}</li>
+                <li className="flex gap-2"><span className="text-[var(--accent-light)]">✓</span> {site.heroCardBullet2}</li>
+                <li className="flex gap-2"><span className="text-[var(--accent-light)]">✓</span> {site.heroCardBullet3}</li>
               </ul>
             </div>
           </div>

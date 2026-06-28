@@ -1,17 +1,17 @@
-import { site } from "@/lib/site";
+import { getContent } from "@/lib/site";
 
-export default function Contact() {
+export default async function Contact() {
+  const { site } = await getContent();
   return (
     <section id="contact" className="section-padding bg-[var(--background)]">
       <div className="container-narrow">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <span className="gold-divider" />
           <h2 className="font-serif text-3xl sm:text-4xl text-[var(--primary)] mb-4">
-            Visit or Reach Out
+            {site.contactHeading}
           </h2>
           <p className="text-[var(--muted)] leading-relaxed">
-            For appointments, queries or document submission — contact us using
-            the details below or visit our main office.
+            {site.contactIntro}
           </p>
         </div>
 
@@ -29,7 +29,7 @@ export default function Contact() {
                   {site.phone}
                 </a>
                 <div className="text-sm text-[var(--muted)] mt-1">
-                  WhatsApp available on the same number
+                  {site.contactPhoneNote}
                 </div>
               </div>
             </div>
@@ -59,7 +59,7 @@ export default function Contact() {
               <div>
                 <div className="text-xs uppercase tracking-[0.2em] text-[var(--accent)]">Main Office</div>
                 <div className="font-serif text-lg text-[var(--primary)]">
-                  Chamber near Civil Court, Gaya Ji, Bihar
+                  {site.contactOfficeAddress}
                 </div>
                 <a
                   href={site.mapDirectionUrl}
@@ -76,8 +76,8 @@ export default function Contact() {
               <div className="text-xs uppercase tracking-[0.2em] text-[var(--accent-light)] mb-2">
                 Office Hours
               </div>
-              <div className="font-serif text-lg">Mon – Sat: 10:00 AM – 7:00 PM</div>
-              <div className="text-sm text-white/70">Sunday: By appointment</div>
+              <div className="font-serif text-lg">{site.officeHoursWeekday}</div>
+              <div className="text-sm text-white/70">{site.officeHoursSunday}</div>
             </div>
           </div>
 

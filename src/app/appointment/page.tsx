@@ -1,26 +1,27 @@
 import type { Metadata } from "next";
 import AppointmentForm from "@/components/AppointmentForm";
-import { site } from "@/lib/site";
+import { getContent } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Book an Appointment | Advocate Abhishek & Associates",
-  description:
-    "Schedule an in-office or online (Google Meet) consultation with Advocate Abhishek & Associates. Consultation fee ₹1100.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { site } = await getContent();
+  return {
+    title: site.apptMetaTitle,
+    description: site.apptMetaDescription,
+  };
+}
 
-export default function AppointmentPage() {
+export default async function AppointmentPage() {
+  const { site, specialisations } = await getContent();
   return (
     <section className="pt-32 pb-20 bg-[var(--background)] min-h-screen">
       <div className="container-narrow grid lg:grid-cols-12 gap-10">
         <div className="lg:col-span-5">
           <span className="gold-divider" />
           <h1 className="font-serif text-3xl sm:text-4xl text-[var(--primary)] mb-4">
-            Book Your Consultation
+            {site.apptHeading}
           </h1>
           <p className="text-[var(--muted)] leading-relaxed mb-8">
-            Choose a mode that suits you. After submission, our team will
-            confirm the slot over WhatsApp and share the payment link (for
-            online consultations) or the office address.
+            {site.apptIntro}
           </p>
 
           <div className="bg-white border border-[var(--border)] p-6 rounded-sm space-y-4">
@@ -30,8 +31,7 @@ export default function AppointmentPage() {
                 ₹{site.consultationFee}
               </div>
               <div className="text-sm text-[var(--muted)]">
-                Same fee for online and offline. Online: pay before the Meet.
-                Offline: pay at the office.
+                {site.apptFeeNote}
               </div>
             </div>
 
@@ -64,7 +64,7 @@ export default function AppointmentPage() {
 
         <div className="lg:col-span-7">
           <div className="bg-white border border-[var(--border)] rounded-sm p-6 sm:p-8">
-            <AppointmentForm />
+            <AppointmentForm site={site} specialisations={specialisations} />
           </div>
         </div>
       </div>

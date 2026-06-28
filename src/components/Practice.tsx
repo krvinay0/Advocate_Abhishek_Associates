@@ -1,4 +1,4 @@
-import { specialisations } from "@/lib/site";
+import { getContent } from "@/lib/site";
 
 const Icon = ({ name }: { name: string }) => {
   const common = "w-7 h-7";
@@ -46,18 +46,18 @@ const Icon = ({ name }: { name: string }) => {
   }
 };
 
-export default function Practice() {
+export default async function Practice() {
+  const { site, specialisations } = await getContent();
   return (
     <section id="practice" className="section-padding bg-white">
       <div className="container-narrow">
         <div className="text-center max-w-2xl mx-auto mb-14">
           <span className="gold-divider" />
           <h2 className="font-serif text-3xl sm:text-4xl text-[var(--primary)] mb-4">
-            Practice Areas
+            {site.practiceHeading}
           </h2>
           <p className="text-[var(--muted)] leading-relaxed">
-            Comprehensive legal services delivered with rigour, clarity and a
-            client-first approach across the trial and appellate courts.
+            {site.practiceIntro}
           </p>
         </div>
 

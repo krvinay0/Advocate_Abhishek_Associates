@@ -1,9 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { site, specialisations } from "@/lib/site";
+import type { Site, Specialisation } from "@/lib/site";
 
-export default function IntakeForm() {
+export default function IntakeForm({
+  site,
+  specialisations,
+}: {
+  site: Site;
+  specialisations: Specialisation[];
+}) {
   const [submitted, setSubmitted] = useState(false);
 
   const fieldCls =

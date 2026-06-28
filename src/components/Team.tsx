@@ -1,4 +1,4 @@
-import { associates, supportStaff } from "@/lib/site";
+import { getContent } from "@/lib/site";
 
 const initials = (name: string) =>
   name
@@ -8,19 +8,18 @@ const initials = (name: string) =>
     .join("")
     .toUpperCase();
 
-export default function Team() {
+export default async function Team() {
+  const { site, associates, supportStaff } = await getContent();
   return (
     <section id="team" className="section-padding bg-[var(--background)]">
       <div className="container-narrow">
         <div className="text-center max-w-2xl mx-auto mb-14">
           <span className="gold-divider" />
           <h2 className="font-serif text-3xl sm:text-4xl text-[var(--primary)] mb-4">
-            Our Associates
+            {site.teamHeading}
           </h2>
           <p className="text-[var(--muted)] leading-relaxed">
-            A team of senior counsels and dedicated associates with a combined
-            experience spanning decades across criminal, civil and administrative
-            practice.
+            {site.teamIntro}
           </p>
         </div>
 
@@ -59,11 +58,10 @@ export default function Team() {
             <div>
               <span className="gold-divider" />
               <h3 className="font-serif text-2xl text-[var(--primary)]">
-                Case Management & Support Staff
+                {site.supportHeading}
               </h3>
               <p className="text-sm text-[var(--muted)] mt-3">
-                Our advocate clerks coordinate filings, hearings and client
-                communications across the courts we appear in.
+                {site.supportIntro}
               </p>
             </div>
             <div className="md:col-span-2 grid sm:grid-cols-3 gap-4">

@@ -1,19 +1,17 @@
-import { site } from "@/lib/site";
+import { getContent } from "@/lib/site";
 
-export default function About() {
+export default async function About() {
+  const { site } = await getContent();
   return (
     <section id="about" className="section-padding bg-[var(--background)]">
       <div className="container-narrow grid lg:grid-cols-12 gap-12 items-start">
         <div className="lg:col-span-5">
           <span className="gold-divider" />
           <h2 className="font-serif text-3xl sm:text-4xl text-[var(--primary)] mb-4">
-            About the Firm
+            {site.aboutHeading}
           </h2>
           <p className="text-[var(--muted)] leading-relaxed">
-            Headed by Advocate Abhishek Kumar, the firm brings together a
-            seasoned team of specialists with a combined experience of over
-            five decades. Our practice spans matrimonial, civil, corporate,
-            criminal, revenue and administrative law.
+            {site.aboutIntro}
           </p>
         </div>
 
@@ -26,11 +24,10 @@ export default function About() {
               </svg>
             </div>
             <h3 className="font-serif text-lg text-[var(--primary)] mb-2">
-              Jurisdiction
+              {site.aboutJurisdictionTitle}
             </h3>
             <p className="text-sm text-[var(--muted)] leading-relaxed">
-              {site.jurisdiction} — appearing before trial courts as well as
-              appellate proceedings at the High Court of Patna.
+              {site.aboutJurisdictionText}
             </p>
           </div>
 
@@ -42,39 +39,36 @@ export default function About() {
               </svg>
             </div>
             <h3 className="font-serif text-lg text-[var(--primary)] mb-2">
-              Areas of Servicing
+              {site.aboutAreasTitle}
             </h3>
             <p className="text-sm text-[var(--muted)] leading-relaxed">
-              {site.areas.join(", ")} — with offices and associated counsels
-              available across all three regions.
+              {site.aboutAreasText}
             </p>
           </div>
 
           <div className="bg-[var(--card)] border border-[var(--border)] p-6 rounded-sm shadow-sm sm:col-span-2">
             <div className="flex items-start gap-5">
               <div className="shrink-0 w-16 h-16 rounded-full bg-[var(--primary)] text-[var(--accent-light)] flex items-center justify-center font-serif text-2xl">
-                AK
+                {site.aboutPrincipalInitials}
               </div>
               <div>
                 <h3 className="font-serif text-xl text-[var(--primary)] mb-1">
-                  Advocate Abhishek Kumar
+                  {site.aboutPrincipalName}
                 </h3>
                 <p className="text-xs uppercase tracking-[0.2em] text-[var(--accent)] mb-3">
-                  Principal Advocate
+                  {site.aboutPrincipalRole}
                 </p>
                 <p className="text-sm text-[var(--muted)] leading-relaxed mb-4">
-                  Specialisation in Matrimonial, Civil, Corporate, Criminal,
-                  Revenue and Administrative matters. Five years of focused
-                  litigation experience.
+                  {site.aboutPrincipalBio}
                 </p>
                 <div className="grid sm:grid-cols-2 gap-3">
                   <div className="bg-[var(--background)] p-3 rounded-sm">
-                    <div className="text-xs text-[var(--muted)] uppercase tracking-wider">Delhi Practice</div>
-                    <div className="font-serif text-lg text-[var(--primary)]">2 Years</div>
+                    <div className="text-xs text-[var(--muted)] uppercase tracking-wider">{site.aboutStat1Label}</div>
+                    <div className="font-serif text-lg text-[var(--primary)]">{site.aboutStat1Value}</div>
                   </div>
                   <div className="bg-[var(--background)] p-3 rounded-sm">
-                    <div className="text-xs text-[var(--muted)] uppercase tracking-wider">Gaya & Patna (District & High Court)</div>
-                    <div className="font-serif text-lg text-[var(--primary)]">3 Years</div>
+                    <div className="text-xs text-[var(--muted)] uppercase tracking-wider">{site.aboutStat2Label}</div>
+                    <div className="font-serif text-lg text-[var(--primary)]">{site.aboutStat2Value}</div>
                   </div>
                 </div>
               </div>
